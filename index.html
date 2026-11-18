@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="ruminar の技術ポートフォリオ。課題発見・原因分析・構造設計を強みに、AIを活用して要件定義から実装・検証・実用化まで取り組むソフトウェアアーキテクト。公開OSSで成果を確認できます。">
+  <meta property="og:title" content="ruminar | Software Engineer / Portfolio">
+  <meta property="og:description" content="課題を発見し、構造から解決策を設計する。業務システムの経験と公開OSSで示すAI時代の開発力。">
+  <meta property="og:type" content="website">
+  <title>ruminar | Software Engineer / Portfolio</title>
+  <style>
+    :root { --navy:#132538; --ink:#1b2f3a; --muted:#566977; --bg:#f7f8f7; --paper:#fff; --line:#dce5e6; --mint:#c3eee4; --teal:#116b70; --accent:#ddad68; --radius:16px; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif; line-height:1.85; -webkit-font-smoothing:antialiased; }
+    a { color:var(--teal); text-underline-offset:3px; }
+    a:hover { text-decoration-thickness:2px; }
+    a:focus-visible { outline:3px solid #1a979c; outline-offset:4px; }
+    .wrap { width:min(1080px,calc(100% - 48px)); margin:0 auto; }
+    .skip { position:absolute; top:-100px; left:12px; padding:9px 16px; background:white; z-index:100; }
+    .skip:focus { top:10px; }
+    .site-head { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(16px); }
+    .site-head-inner { min-height:67px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { text-decoration:none; color:var(--navy); font-weight:850; font-size:1.18rem; letter-spacing:-.04em; }
+    .brand span { color:#0c7f83; }
+    nav { display:flex; align-items:center; flex-wrap:wrap; gap:clamp(8px,2vw,27px); }
+    nav a { color:#345262; text-decoration:none; font-size:.84rem; font-weight:650; }
+    nav a:hover { color:#00797e; }
+    .hero { position:relative; overflow:hidden; background:var(--navy); color:white; }
+    .hero:before { content:""; position:absolute; width:480px;height:480px; border:1px solid rgba(192,234,223,.13); border-radius:50%;right:-95px;top:-215px; box-shadow:0 0 0 60px rgba(192,234,223,.033),0 0 0 124px rgba(192,234,223,.026),0 0 0 194px rgba(192,234,223,.02); pointer-events:none; }
+    .hero-content { position:relative; padding:86px 0 80px; max-width:930px; }
+    .eyebrow { display:inline-block; font-size:.74rem; font-weight:800; letter-spacing:.18em; color:#9ddfd1; }
+    h1 { font-size:clamp(2.15rem,5.5vw,4.15rem); letter-spacing:-.06em; line-height:1.35; margin:21px 0 22px; font-weight:850; }
+    .hero p { margin:0; color:#d3e0e9; font-size:clamp(.94rem,1.7vw,1.12rem); line-height:2.05; max-width:790px; }
+    .hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:30px; }
+    .button { display:inline-flex; justify-content:center; align-items:center; min-height:46px; padding:10px 22px; border-radius:9px; font-size:.91rem; font-weight:750; text-decoration:none; transition:transform .15s ease,background .15s ease; }
+    .button:hover { transform:translateY(-1px); }
+    .button-primary { background:#b7ecdf; color:#133c46; }
+    .button-secondary { border:1px solid #7394a5; color:#fff; }
+    .hero-meta { display:flex; gap:11px; flex-wrap:wrap; padding-top:30px; margin-top:32px; border-top:1px solid rgba(255,255,255,.17); font-size:.77rem; color:#c1d3de; }
+    .hero-meta span { padding:4px 10px; border:1px solid rgba(183,236,223,.22); border-radius:40px; }
+    section { padding:75px 0; }
+    .section-head { max-width:800px; margin-bottom:30px; }
+    .section-no { font-size:.73rem; font-weight:800; color:#1c7c80; letter-spacing:.18em; }
+    h2 { font-size:clamp(1.55rem,3vw,2.1rem); letter-spacing:-.04em; line-height:1.42; margin:8px 0 14px; color:var(--navy); }
+    .lede { margin:0; color:var(--muted); font-size:.97rem; }
+    .cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:25px; }
+    .card .num { color:#458389; font-size:.75rem; font-weight:800; letter-spacing:.1em; }
+    h3 { margin:9px 0 12px; line-height:1.48; font-size:1.08rem; color:#183744; }
+    .card p { margin:0; font-size:.88rem; color:var(--muted); }
+    .evidence { border-top:1px solid var(--line); padding-top:14px; margin-top:19px; color:#2e5c63; font-size:.8rem; font-weight:700; }
+    .section-muted { background:#edf2f1; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .highlight-head { margin:14px 0 17px; font-size:1.15rem; color:var(--navy); }
+    .highlights { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:35px; }
+    .highlight { background:white; border:1px solid #c8d8d8; border-top:4px solid #16868a; border-radius:14px; padding:24px 25px; }
+    .highlight-kicker { color:#08777d; font-weight:800; font-size:.75rem; letter-spacing:.045em; }
+    .highlight h4 { margin:9px 0 10px; font-size:1.07rem; line-height:1.5; color:#143947; }
+    .highlight p { margin:0; color:#516774; font-size:.87rem; }
+    .highlight .outcome { margin-top:11px; font-weight:750; color:#215f66; }
+    .case-grid { display:grid; grid-template-columns:1fr 1fr; gap:17px; }
+    .case { border-radius:var(--radius); padding:26px 28px; border:1px solid #d3dede; background:var(--paper); }
+    .case-kicker { color:#19797e; font-weight:800; font-size:.74rem; letter-spacing:.07em; }
+    .case h3 { font-size:1.14rem; margin:8px 0 12px; }
+    .case ul { padding-left:1.1em; margin:0; color:#4b616a; font-size:.89rem; }
+    .case li + li { margin-top:7px; }
+    .caution { font-size:.78rem; color:#60717a; margin:24px 0 0; }
+    .project-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .project { display:flex; flex-direction:column; gap:10px; background:white; border:1px solid var(--line); border-radius:var(--radius); padding:24px 25px; }
+    .project-top { display:flex; align-items:center; gap:10px; justify-content:space-between; }
+    .project-kind { text-transform:uppercase; letter-spacing:.12em; color:#438389; font-weight:850; font-size:.67rem; }
+    .project h3 { font-size:1.14rem; margin:0; }
+    .project p { margin:0; color:var(--muted); font-size:.89rem; flex:1; }
+    .tags { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 0; }
+    .tags span { border-radius:6px; padding:3px 8px; background:#eaf2f1; color:#3b6470; font-size:.72rem; font-weight:650; }
+    .project a { align-self:flex-start; display:inline-flex; margin-top:6px; font-size:.88rem; font-weight:800; }
+    .method { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:start; }
+    .method p { color:#556773; font-size:.95rem; }
+    .method ol { padding-left:1.3em; margin:0; }
+    .method li { margin-bottom:14px; }
+    .method strong { color:#183744; }
+    .skillsets { display:flex; flex-wrap:wrap; gap:10px; }
+    .skillsets span { background:white; border:1px solid #cfdddd; border-radius:8px; padding:8px 12px; font-size:.84rem; font-weight:650; color:#315662; }
+    .contact { background:#163342; color:#f5fcfc; }
+    .contact-grid { display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .contact h2 { color:white; margin-bottom:14px; }
+    .contact p { color:#d0e0e6; margin:0; max-width:710px; font-size:.92rem; }
+    .contact .button { flex-shrink:0; }
+    .contact-note { font-size:.8rem !important; color:#adc4ca !important; margin-top:14px !important; }
+    footer { background:#102936; color:#b6cbd4; padding:23px 0; font-size:.78rem; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+    footer a { color:#b6cbd4; }
+    @media(max-width:800px) { .cards { grid-template-columns:1fr; } .highlights,.case-grid,.project-grid,.method { grid-template-columns:1fr; } .method { gap:22px; } .contact-grid { align-items:start; flex-direction:column; } }
+    @media(max-width:540px) { .wrap { width:min(100% - 34px,1080px); } .site-head-inner { padding:12px 0; align-items:flex-start; flex-direction:column; gap:6px; } nav { gap:15px; } nav a { font-size:.76rem; } .hero-content { padding:59px 0 58px; } section { padding:53px 0; } .card,.case,.project { padding:21px; } .hero-actions .button { width:100%; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .button { transition:none; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="site-head">
+    <div class="wrap site-head-inner">
+      <a class="brand" href="#top" aria-label="ruminar トップへ">ruminar<span>.</span></a>
+      <nav aria-label="メインナビゲーション">
+        <a href="#expertise">得意領域</a><a href="#experience">業務経験</a><a href="#projects">公開実績</a><a href="#approach">開発方針</a><a href="#contact">ご相談</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="wrap hero-content">
+        <span class="eyebrow">SOFTWARE ENGINEER / PORTFOLIO</span>
+        <h1>課題を見つけ、構造から解く。<br>AIで実用化まで。</h1>
+        <p>業務システムのメインアーキテクト、開発リーダーとして、課題の発見から原因分析、解決方針の検討、実装までを経験。特にシステムの構造設計を得意とし、構成要素の役割、責務の境界、データや処理の流れ、連携方式を実装可能な形に整理します。長年のJavaサーバサイド、Oracle・PostgreSQL、認証・暗号・連携基盤の経験を土台に、現在はAIを活用した新規開発と技術課題の解決に力を入れています。要件定義から動く製品まで手がけた公開OSSで、コードと設計を確認できます。</p>
+        <div class="hero-actions"><a class="button button-primary" href="#projects">公開OSSを見る</a><a class="button button-secondary" href="https://github.com/ruminar" target="_blank" rel="noopener noreferrer">GitHubで実装を見る ↗</a></div>
+        <div class="hero-meta"><span>AIを活用した要件定義〜開発</span><span>メインアーキテクト経験・構造設計</span><span>課題発見・原因分析・問題解決</span><span>Java / Oracle / PostgreSQL</span><span>共通基盤・高負荷処理</span><span>開発リーダー / 技術教育</span></div>
+      </div>
+    </div>
+
+    <section id="expertise" aria-labelledby="expertise-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-no">01 / EXPERTISE</span><h2 id="expertise-title">お任せいただける領域</h2><p class="lede">顕在化した不具合を直すだけでなく、現場やシステムの中にある課題を見つけ、原因を分析し、構造設計から実装・検証までつなげます。詳細な業務仕様の記述よりも、解決すべき問題とシステム全体の組み立て方を考える仕事を得意とします。</p></div>
+        <div class="cards">
+          <article class="card"><div class="num">01 · ARCHITECTURE &amp; TECHNICAL LEADERSHIP</div><h3>構造設計・メインアーキテクト</h3><p>システムの構成、機能や部品の責務分割、データと処理の流れ、外部システムとの境界を整理し、実装可能な構造へ落とし込むことを得意とします。業務でのメインアーキテクト経験に加え、リーダー／サブリーダー、メンバーの技術教育・技術支援も経験しています。</p><div class="evidence">構造設計 / 責務分割 / メインアーキテクト / チーム支援</div></article>
+          <article class="card"><div class="num">02 · PROBLEM DISCOVERY &amp; RESOLUTION</div><h3>課題発見・原因分析・解決まで</h3><p>依頼された不具合を直すだけでなく、現場の作業や既存システムを観察して課題を発見し、原因と影響範囲を分析。解決方針を設計・実装・検証に結び付けます。難解なライブラリ起因の不具合対応、難航案件の技術的な立て直し、複数チームへの技術支援を経験しています。</p><div class="evidence">課題の発見 / 原因・影響分析 / 解決策の設計・実装</div></article>
+          <article class="card"><div class="num">03 · AI-ASSISTED PRODUCT DEVELOPMENT</div><h3>要件定義から製品化・継続改善まで</h3><p>AIを本格的な開発手段として活用。要件と設計判断を明文化し、実装・検証・UI改善まで進めます。システムが担うことと、既存環境や利用者に委ねることを選別します。</p><div class="evidence">仕様管理 / AI活用 / C# / Python / JavaScript</div></article>
+          <article class="card"><div class="num">04 · BACKEND &amp; DATABASE</div><h3>サーバサイド・DB設計と基盤実装</h3><p>長年のJava開発経験をもとに、複雑な業務ロジック、Oracle・PostgreSQLのDB設計とチューニング、OpenID Connect・JWTによる認証処理、Spring Securityの改修、暗号処理、SOAP連携、ログ・例外処理などの共通基盤を扱います。</p><div class="evidence">Java / Oracle / PostgreSQL / OIDC・JWT / Spring Security / SOAP</div></article>
+          <article class="card"><div class="num">05 · MODERNIZATION</div><h3>既存システムの移行・再設計</h3><p>既存資産の調査、移行方針の検討と基本設計の経験があります。特に移行前後の構造、責務分界、API・データ連携方式、データの正本や例外時の扱いといった、システムの骨格を整理します。</p><div class="evidence">既存資産の調査 / SAStruts → Spring の移行検討 / 構造・連携方式の設計</div></article>
+          <article class="card"><div class="num">06 · PROTOTYPE-DRIVEN DESIGN</div><h3>構造を実装で検証する開発</h3><p>構造設計・方式設計・DB設計を得意とし、プロトタイプを使って構成や責務分割の妥当性を確かめながら、実装方式を具体化する進め方に強みがあります。AIを取り入れた開発でも、仕様・コード・テストを一体として改善します。</p><div class="evidence">方式設計 / プロトタイピング / AIによる実装・検証</div></article>
+        
+        </div>
+      </div>
+    </section>
+
+    <section class="section-muted" id="experience" aria-labelledby="experience-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-no">02 / PROFESSIONAL EXPERIENCE</span><h2 id="experience-title">業務で取り組んだこと</h2><p class="lede">技術経歴書に記載された案件から、課題解決・方式設計・実装の実績を抜粋しています。顧客名・固有の内部情報は掲載していません。</p></div>
+        <h3 class="highlight-head">代表的な実績</h3>
+        <div class="highlights">
+          <article class="highlight"><div class="highlight-kicker">短期案件 / リーダー・サブリーダー</div><h4>約4か月で、要件定義から納品まで完遂</h4><p>6人規模のB2Bシステム開発で、工程管理・技術支援と並行してWeb・バッチの実装、試作と展開を担当。テスト工程では利用ライブラリに起因する難しい不具合にも対応しました。</p><p class="outcome">成果：経歴書には、顧客とチームからプロジェクトおよび品質を評価されたと記録されています。</p></article>
+          <article class="highlight"><div class="highlight-kicker">約3年7か月 / 技術課題チーム</div><h4>複数の業務チームを支える課題発見・技術支援</h4><p>技術課題を扱う専門チームで、課題の調査・分析・解決、基本／詳細設計、モックアップ、実装、テスト、疎通確認を担当。特定の画面や業務機能に閉じない横断的な技術支援です。</p><p class="outcome">強み：既存資産の読解、問題の切り分け、原因特定、解決策の具体化と実装。</p></article>
+          <article class="highlight"><div class="highlight-kicker">方式設計 / 短期案件</div><h4>毎時2万通規模の非同期配信を設計</h4><p>通信系システムの基盤チームでSMS送信機能の方式設計とDB設計を担当。大量配信に加え、一定期間経過したデータの削除に関する設計も行いました。</p><p class="outcome">技術：Java / EJB / JMS / Oracle TimesTen / パーティション設計。</p></article>
+          <article class="highlight"><div class="highlight-kicker">共通基盤 / Java中心の実装</div><h4>マルチスレッド・MQ・認証基盤を実装</h4><p>複数システムをつなぐ共通フレームワークで、Java部分の実装をほぼ全面的に担当。MQ入出力、ソケット通信、証明書を用いた認証、LDAPアダプタなど、複雑な基盤を扱いました。</p><p class="outcome">強み：方式を理解したうえで、共通部品を実装・検証できること。</p></article>
+        </div>
+        <div class="case-grid">
+          <article class="case"><div class="case-kicker">長年の業務経験 / サーバサイド</div><h3>Javaによる複雑な業務処理の実装</h3><ul><li>Javaを中心としたサーバサイド開発の長年の経験</li><li>複雑な業務要件・処理構造を実装へ落とし込む開発</li><li>保守・拡張を意識した責務分割と実装方式の選択</li></ul></article>
+          <article class="case"><div class="case-kicker">RDBMS / データ設計</div><h3>Oracle・PostgreSQLの設計とチューニング</h3><ul><li>データモデル・テーブル構造などのDB設計</li><li>SQLやデータアクセスの性能を考慮したチューニング</li><li>業務要件とデータ整合性を両立させる設計</li></ul></article>
+          <article class="case"><div class="case-kicker">共通基盤 / セキュリティ / 連携</div><h3>認証・暗号処理とアプリケーション基盤</h3><ul><li>OpenID Connect（OIDC）とJWTトークンを利用した認証処理の実装</li><li>Spring Securityを利用する既存認証機構の改修</li><li>暗号処理、SOAP連携、ログ出力・例外処理の共通機構など、アプリケーション基盤の実装</li><li>既存仕様に沿った実装・改修が中心。一部、独自の設計判断を伴う実装も担当</li></ul></article>
+          <article class="case"><div class="case-kicker">業務システム / 技術移行</div><h3>既存システムの移行調査・構造設計</h3><ul><li>SAStruts から Spring への移行に関する調査・設計</li><li>既存構造・利用制約を踏まえた移行方針と技術的な論点の整理</li><li>要件・責務分界・データ連携方式を設計へ反映。移行完了実績とは区別して記載</li></ul></article>
+          <article class="case"><div class="case-kicker">メインアーキテクト経験 / システム設計</div><h3>システム構造・責務・データ連携の設計</h3><ul><li>業務システムでメインアーキテクトを担当した経験</li><li>システム構成・責務分割・DB設計を、実装可能性とあわせて判断</li><li>システム間の責務分担、API、連携方式の検討</li><li>同期対象、データの正本、失敗時の扱いを構造・連携方式として整理し、基本設計へ反映</li></ul></article>
+          <article class="case"><div class="case-kicker">リーダー経験 / チーム開発</div><h3>開発リーダー・メンバーの技術教育・技術支援</h3><ul><li>リーダー／サブリーダーとして、要件定義から納品までを担当した案件経験</li><li>メンバーに対する技術教育、難しい不具合の調査、実装上の技術支援</li><li>顧客と仕様や技術的な論点の確認・説明を行った経験</li></ul></article>
+          <article class="case"><div class="case-kicker">AI導入 / プロジェクト運営</div><h3>AIを組み込む開発ルールの整備</h3><ul><li>AI利用時のセキュリティ要綱と利用ルールの作成</li><li>仕様ファイルや設計判断の記録を活用した開発手法</li><li>業務でもローカルLLMを使った設計書からの実装ひな型生成を経験</li><li>生成コードを人が確認・検証するレビュー観点の整理</li></ul></article>
+          <article class="case"><div class="case-kicker">自主開発 / 継続的改善</div><h3>OSSの企画・設計・公開・保守</h3><ul><li>利用現場の不便や制約から課題を発見し、要件化・仕様化して製品に反映</li><li>機能分割、既存APIとの責務分担、移行互換性の検討</li><li>GitHub上でソース・使用方法・設計資料を公開</li></ul></article>
+        </div>
+        <p class="caution">※ 顧客名・案件固有情報・非公開成果物は掲載していません。代表案件の成果は提出された業務経歴書に基づきます。「難航案件の立て直し」は本人の経験に基づくもので、具体的な役割・効果は個別にご説明します。</p>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-no">03 / SELECTED OPEN SOURCE</span><h2 id="projects-title">公開している開発実績</h2><p class="lede">説明資料だけでなく、実際のソースコード・設計・更新履歴を確認できるプロジェクトです。とくにHandpickerSuiteとひきこもりnoteでは、要件定義から動作するアプリケーションの完成まで一貫して担当した実績を示しています。</p></div>
+        <div class="project-grid">
+          <article class="project"><div class="project-top"><span class="project-kind">COMFYUI / WORKFLOW</span></div><h3>Checkpoint Handpicker Suite</h3><p>チェックポイントの切り替え、生成結果の評価、タグ付け、サムネイル管理、整理を一連の業務として要件化・設計・実装。さらに画像保存や選択処理などの周辺ツールを独立して整備し、連携できるエコシステムへ発展させました。</p><div class="tags"><span>要件定義〜実装</span><span>Python</span><span>ツール群の設計</span></div><a href="https://github.com/ruminar/ComfyUI-CheckpointHandpickerSuite" target="_blank" rel="noopener noreferrer">GitHubで確認する ↗</a></article>
+          <article class="project"><div class="project-top"><span class="project-kind">BROWSER EXTENSION / UX</span></div><h3>ひきこもりnote</h3><p>note.comのWebサイト上に、利用者のブラウザ側で独自UIを構築する非公式拡張。AIを活用して要件定義から動作する製品まで実現。公式機能を活かしつつ、何を自前で行い、何を行わないかを明確に判断しています。</p><div class="tags"><span>AI活用開発</span><span>JavaScript</span><span>UI・責務設計</span></div><a href="https://github.com/ruminar/HikikomoriNote" target="_blank" rel="noopener noreferrer">GitHubで確認する ↗</a></article>
+          <article class="project"><div class="project-top"><span class="project-kind">WINDOWS / DESKTOP</span></div><h3>OpenGepa</h3><p>AIを活用して本格開発したWindows常駐ランチャー。高い完成度と操作性を目指し、編集・整理・移行の使い勝手を磨きました。設定や構造を利用者に委ね、公開後もAIを用いて利用者側で改良・拡張できることを見据えた設計です。</p><div class="tags"><span>AI活用開発</span><span>C# / .NET 10</span><span>ユーザビリティ</span></div><a href="https://github.com/ruminar/OpenGepa" target="_blank" rel="noopener noreferrer">GitHubで確認する ↗</a></article>
+          <article class="project"><div class="project-top"><span class="project-kind">AI INTEGRATION / BROWSER</span></div><h3>おしゃべりnote</h3><p>noteのホームにOllamaチャットを組み込む拡張。記事の要約、タグ提案、会話と記事間の連携を実装し、ローカルLLMとの接続を設計。</p><div class="tags"><span>JavaScript</span><span>Ollama</span><span>ローカルLLM</span></div><a href="https://github.com/ruminar/OshaberiNote" target="_blank" rel="noopener noreferrer">GitHubで確認する ↗</a></article>
+          <article class="project"><div class="project-top"><span class="project-kind">COMFYUI / IMAGE PIPELINE</span></div><h3>GM Image Saver</h3><p>ComfyUIの画像テンソルからGraphicsMagickへ直接渡してJPEG保存するノード。中間PNGを作らず、保存設定や長いコメントにも対応。</p><div class="tags"><span>Python</span><span>GraphicsMagick</span><span>入出力設計</span></div><a href="https://github.com/ruminar/ComfyUI-GMImageSaver" target="_blank" rel="noopener noreferrer">GitHubで確認する ↗</a></article>
+          <article class="project"><div class="project-top"><span class="project-kind">COMFYUI / UTILITIES</span></div><h3>Prompt Random Choice</h3><p>画像生成ワークフローで使う選択・組み合わせ処理を補助するComfyUIカスタムノード。小さな機能を独立したツールとして提供。</p><div class="tags"><span>Python</span><span>ComfyUI</span><span>ユーティリティ</span></div><a href="https://github.com/ruminar/ComfyUI-PromptRandomChoice" target="_blank" rel="noopener noreferrer">GitHubで確認する ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-muted" id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="section-head"><span class="section-no">04 / APPROACH &amp; TECHNOLOGY</span><h2 id="approach-title">設計・開発で大切にしていること</h2></div>
+        <div class="method">
+          <div><ol><li><strong>解決すべき課題を見つける。</strong> 与えられた要件をそのまま実装する前に、利用者の作業・既存構造・制約を調べ、問題の所在と影響を整理します。</li><li><strong>まず動くものを使って設計を確かめる。</strong> 方式設計やプロトタイプを実装と往復させ、実際の制約を早く見つけます。</li><li><strong>構造と責務の境界を先に決める。</strong> 構成要素の役割、データや処理の流れ、既存機能との分担を整理し、システム全体を実装可能な形にします。</li><li><strong>仕様と実装を分離しない。</strong> 実装理由、制約、例外処理、互換性を文書に残し、変更時の判断につなげます。</li><li><strong>AIを使っても検証は省略しない。</strong> AIを実装・レビューの補助に使い、品質判断と責任は人間が持ちます。</li><li><strong>継続運用を前提にする。</strong> 更新・設定移行・障害時の扱いを考え、余分な複雑さを増やさない設計を目指します。</li><li><strong>技術をチームに還元する。</strong> 経験や判断の背景を共有し、メンバーの技術的な成長と課題解決を支援します。</li></ol></div>
+          <div><h3 style="margin-top:0">技術・領域</h3><div class="skillsets"><span>Java / サーバサイド</span><span>Oracle</span><span>PostgreSQL</span><span>DB設計・SQLチューニング</span><span>OpenID Connect（OIDC）</span><span>JWT</span><span>Spring Security</span><span>認証・暗号処理</span><span>SOAP連携</span><span>ログ・例外処理基盤</span><span>C# / .NET</span><span>Spring</span><span>Python</span><span>JavaScript / CSS / HTML</span><span>PowerShell</span><span>Windows Desktop</span><span>Chrome / Edge / Firefox 拡張</span><span>ComfyUI</span><span>Ollama / ローカルLLM</span><span>Git / GitHub</span><span>API・データ連携設計</span><span>課題発見・原因分析・問題解決</span><span>構造設計・方式設計</span><span>技術移行・基本設計経験</span><span>メインアーキテクト</span><span>アーキテクチャ設計</span><span>開発リーダー</span><span>メンバー技術教育</span><span>技術支援</span><span>顧客折衝経験</span><span>仕様化 / テスト / レビュー</span></div><p>公開OSSはGitHubでコードを確認できます。業務上の経験については、守秘義務の範囲内で担当内容をご説明します。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div><span class="eyebrow">CONTACT / NEXT STEP</span><h2 id="contact-title">技術相談・開発案件について</h2><p>AIを活用した新規開発、課題発見から要件定義・構造設計・製品化まで、難解な不具合の原因分析や技術課題の解決、チームへのAI開発導入・技術支援などのご相談を想定しています。従来型の業務システム経験は、現代的な開発を支える専門性として活かします。まずは公開実績をご覧ください。</p><p class="contact-note">※ お問い合わせ先（メール・フォーム等）は公開前に設定します。現在のリンクはGitHubプロフィールです。</p></div>
+        <a class="button button-primary" href="https://github.com/ruminar" target="_blank" rel="noopener noreferrer">GitHubプロフィール ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© ruminar. Portfolio site.</span><span><a href="https://github.com/ruminar" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="#top">ページ先頭へ</a></span></div></footer>
+</body>
+</html>
