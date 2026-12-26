@@ -1,0 +1,25 @@
+---
+layout: default
+---
+{% assign group_id = page.category %}
+{% case group_id %}
+  {% when 'windows' %}{% assign group_name = 'Windowsアプリ' %}
+  {% when 'extensions' %}{% assign group_name = 'ブラウザ拡張機能' %}
+  {% when 'comfyui' %}{% assign group_name = 'ComfyUIカスタムノード' %}
+{% endcase %}
+<nav class="breadcrumb" aria-label="パンくずリスト"><a href="{{ '/' | relative_url }}">ホーム</a><span aria-hidden="true">/</span><a href="{{ '/' | relative_url }}#{{ group_id }}">{{ group_name }}</a><span aria-hidden="true">/</span><span aria-current="page" translate="no">{{ page.title | escape }}</span></nav>
+<article class="product-detail">
+  <header class="detail-heading">
+    <p class="category">{{ group_name }}</p>
+    <h1 translate="no">{{ page.title | escape }}</h1>
+    <p class="lede">{{ page.description | escape }}</p>
+    <div class="actions">
+      {% for link in page.links %}
+        <a class="button {% if forloop.first %}primary{% else %}secondary{% endif %}" href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>
+      {% endfor %}
+      <a class="button secondary" href="{{ page.repository | escape }}">GitHub ↗</a>
+    </div>
+  </header>
+  <div class="prose">{{ content }}</div>
+  <nav class="detail-back" aria-label="一覧に戻る"><a href="{{ '/' | relative_url }}#{{ group_id }}">← {{ group_name }}一覧へ戻る</a></nav>
+</article>

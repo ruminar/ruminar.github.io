@@ -1,0 +1,14 @@
+title: "ruminar Software Library"
+description: "創作と日常のためのソフトウェア、ブラウザ拡張機能、ComfyUIカスタムノード。"
+url: "https://ruminar.github.io"
+baseurl: ""
+lang: ja
+markdown: kramdown
+permalink: pretty
+exclude:
+  - archive
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - tests

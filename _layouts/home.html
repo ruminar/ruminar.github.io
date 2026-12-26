@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<section class="intro">
+  <h1>{{ page.heading | escape }}</h1>
+  <div class="lede">{{ content }}</div>
+</section>
+{% assign products = site.pages | where: 'layout', 'product' | sort: 'order' %}
+{% assign groups = 'windows,extensions,comfyui' | split: ',' %}
+{% for group in groups %}
+  {% assign items = products | where: 'category', group %}
+  {% if items.size > 0 %}
+  <section class="catalog-section" id="{{ group }}">
+    <h2>{% case group %}{% when 'windows' %}Windowsアプリ{% when 'extensions' %}ブラウザ拡張機能{% when 'comfyui' %}ComfyUIカスタムノード{% endcase %}</h2>
+    <div class="product-grid">
+      {% for product in items %}
+      <article class="product-card">
+        <h3><a href="{{ product.url | relative_url }}" translate="no">{{ product.title | escape }}</a></h3>
+        <p>{{ product.description | escape }}</p>
+        <a class="card-action" href="{{ product.url | relative_url }}" aria-label="{{ product.title | escape }}の詳細を見る">詳細を見る <span aria-hidden="true">→</span></a>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+{% endfor %}

@@ -1,0 +1,13 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" translate="no"><span class="brand-mark" aria-hidden="true">r.</span><span>ruminar <strong>Software Library</strong></span></a>
+    <a class="translation" href="{{ '/translation/' | relative_url }}" lang="en" translate="no"{% if page.url == '/translation/' %} aria-current="page"{% endif %}>Translation Guide <span aria-hidden="true">↗</span></a>
+  </div>
+  <nav class="wrap navigation" aria-label="{% if page.lang == 'en' %}Main navigation{% else %}メインナビゲーション{% endif %}">
+    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{% if page.lang == 'en' %}Home{% else %}ホーム{% endif %}</a>
+    <a href="{{ '/' | relative_url }}#windows">{% if page.lang == 'en' %}Windows apps{% else %}Windowsアプリ{% endif %}</a>
+    <a href="{{ '/' | relative_url }}#extensions">{% if page.lang == 'en' %}Browser extensions{% else %}ブラウザ拡張{% endif %}</a>
+    <a href="{{ '/' | relative_url }}#comfyui" translate="no">ComfyUI</a>
+    <a href="https://github.com/ruminar" translate="no">GitHub ↗</a>
+  </nav>
+</header>
