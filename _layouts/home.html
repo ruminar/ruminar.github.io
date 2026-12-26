@@ -24,3 +24,12 @@ layout: default
   </section>
   {% endif %}
 {% endfor %}
+<section class="catalog-section" id="author" aria-labelledby="author-heading">
+  <h2 id="author-heading">作者について</h2>
+  <p>{{ page.author.name | escape }}</p>
+  <div class="actions">
+    {% for link in page.author.links %}
+      <a class="button secondary" href="{{ link.url | escape }}" translate="no">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>
+    {% endfor %}
+  </div>
+</section>
