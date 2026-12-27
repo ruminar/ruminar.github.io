@@ -3,7 +3,7 @@ layout: product
 title: Light Queue Counter
 description: ワークフロー実行時のComfyUIバックエンドのキュー数を軽量表示。
 category: comfyui
-order: 15
+order: 16
 permalink: /comfyui/light-queue-counter/
 repository: https://github.com/ruminar/ComfyUI-LightQueueCounter
 links: []

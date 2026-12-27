@@ -3,7 +3,7 @@ layout: product
 title: Checkpoint Thumbnail Exporter
 description: Checkpointごとに生成された画像からOGN-ModelManager用の不足サムネイルを作成。
 category: comfyui
-order: 14
+order: 15
 permalink: /comfyui/checkpoint-thumbnail-exporter/
 repository: https://github.com/ruminar/ComfyUI-CheckpointThumbnailExporter
 links: []
