@@ -1,5 +1,11 @@
 name: るみなー先生
 name_en: ruminar
+tagline_ja: キウイは草むらの地面を掘り返し、バグを探し出して食べるのです
+banner_ja:
+  src: /assets/images/kiwi-chan-banner.png
+  alt: キウイちゃんのイラスト
+  width: 440
+  height: 280
 links:
   - label: note
     url: https://note.com/ruminar

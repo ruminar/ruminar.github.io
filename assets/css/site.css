@@ -66,6 +66,10 @@ h3{font-size:1.12rem;margin:0 0 10px}
 .prose table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}
 .prose td,.prose th{border:1px solid var(--line);padding:8px 12px}
 .detail-back{border-top:1px solid var(--line);margin-top:32px;padding-top:20px}
+.author-content{display:flex;align-items:flex-start;flex-wrap:wrap;gap:20px 32px;max-width:960px}
+.author-copy{flex:1 1 400px;min-width:0}
+.author-copy p{margin:0}
+.author-banner{display:block;width:min(100%,440px);height:auto;border-radius:8px}
 .site-footer{border-top:1px solid var(--line);margin-top:48px;color:var(--muted);font-size:.83rem;background:var(--surface)}
 .footer-inner{min-height:74px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .footer-inner span{margin-right:auto}

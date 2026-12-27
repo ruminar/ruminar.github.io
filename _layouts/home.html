@@ -45,11 +45,23 @@ layout: default
   {% endif %}
 {% endfor %}
 <section class="catalog-section" id="author" aria-labelledby="author-heading">
+  {% assign author_lang = page.lang | default: site.lang %}
+  {% assign author_banner = site.data.author.banner_ja %}
   <h2 id="author-heading">{% if page.lang == 'en' %}About the author{% else %}作者について{% endif %}</h2>
-  <p>{% if page.lang == 'en' %}{{ site.data.author.name_en | escape }}{% else %}{{ site.data.author.name | escape }}{% endif %}</p>
-  <div class="actions">
-    {% for link in site.data.author.links %}
-      <a class="button secondary" href="{{ link.url | escape }}" translate="no">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>
-    {% endfor %}
+  <div class="author-content">
+    <div class="author-copy">
+      <p>
+        {% if author_lang == 'en' %}{{ site.data.author.name_en | escape }}{% else %}{{ site.data.author.name | escape }}{% endif %}
+        {% if author_lang == 'ja' %}<br>{{ site.data.author.tagline_ja | escape }}{% endif %}
+      </p>
+      <div class="actions">
+        {% for link in site.data.author.links %}
+          <a class="button secondary" href="{{ link.url | escape }}" translate="no">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>
+        {% endfor %}
+      </div>
+    </div>
+    {% if author_lang == 'ja' and author_banner %}
+    <img class="author-banner" src="{{ author_banner.src | relative_url }}" alt="{{ author_banner.alt | escape }}" width="{{ author_banner.width }}" height="{{ author_banner.height }}" loading="lazy" decoding="async">
+    {% endif %}
   </div>
 </section>
