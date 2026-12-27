@@ -1,7 +1,9 @@
 ---
 layout: product
 title: 社会復帰note
+title_en: ShakaiFukkiNote
 description: 公式ホームはそのままに、タグリンクの行き先を新着順の検索へ切り替える。
+description_en: Open note.com tag links as searches sorted by newest articles while keeping the standard home page.
 category: extensions
 order: 7
 permalink: /extensions/shakaifukkinote/
@@ -9,6 +11,7 @@ repository: https://github.com/ruminar/ShakaiFukkiNote
 links:
 - label: Firefox Add-ons
   url: https://addons.mozilla.org/ja/firefox/addon/%E7%A4%BE%E4%BC%9A%E5%BE%A9%E5%B8%B0note/
+  url_en: https://addons.mozilla.org/en-US/firefox/addon/%E7%A4%BE%E4%BC%9A%E5%BE%A9%E5%B8%B0note/
 - label: Edge Add-ons
   url: https://microsoftedge.microsoft.com/addons/detail/jpemdllnnijhjcaphepbdidccnjpielo
 ---

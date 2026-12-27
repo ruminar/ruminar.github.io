@@ -6,7 +6,7 @@ permalink: /translation/
 description: How to translate this Japanese website using your browser.
 ---
 
-This website is written in Japanese. You can read it in your preferred language using your browser's built-in translation feature or a translation extension.
+Product detail pages on this website are written in Japanese. You can read them in your preferred language using your browser's built-in translation feature or a translation extension.
 
 ## Built-in browser translation
 
@@ -29,4 +29,4 @@ The translation extensions and services listed here are third-party products. Th
 
 Automatic translations may contain inaccuracies. The original Japanese text is authoritative.
 
-[Back to the software library]({{ '/' | relative_url }})
+[Back to the software library]({{ '/en/' | relative_url }})

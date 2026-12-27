@@ -11,13 +11,33 @@ layout: default
   {% assign items = products | where: 'category', group %}
   {% if items.size > 0 %}
   <section class="catalog-section" id="{{ group }}">
-    <h2>{% case group %}{% when 'windows' %}Windowsアプリ{% when 'extensions' %}ブラウザ拡張機能{% when 'comfyui' %}ComfyUIカスタムノード{% endcase %}</h2>
+    <h2>
+      {%- case group -%}
+        {%- when 'windows' -%}{% if page.lang == 'en' %}Windows apps{% else %}Windowsアプリ{% endif %}
+        {%- when 'extensions' -%}{% if page.lang == 'en' %}Browser extensions{% else %}ブラウザ拡張機能{% endif %}
+        {%- when 'comfyui' -%}{% if page.lang == 'en' %}ComfyUI custom nodes{% else %}ComfyUIカスタムノード{% endif %}
+      {%- endcase -%}
+    </h2>
     <div class="product-grid">
       {% for product in items %}
       <article class="product-card">
+        {% if page.lang == 'en' %}
+        {% assign product_title = product.title_en | default: product.title %}
+        <h3 translate="no">{{ product_title | escape }}</h3>
+        <p>{{ product.description_en | escape }}</p>
+        <div class="card-links">
+          {% for link in product.links %}
+          {% assign link_label = link.label_en | default: link.label %}
+          <a href="{{ link.url_en | default: link.url | escape }}" aria-label="{{ link_label | escape }} for {{ product_title | escape }}">{{ link_label | escape }}</a>
+          {% endfor %}
+          <a href="{{ product.repository | escape }}" aria-label="GitHub repository for {{ product_title | escape }}">GitHub</a>
+          <a href="{{ product.url | relative_url }}" hreflang="ja" aria-label="Details in Japanese for {{ product_title | escape }}">Details in Japanese</a>
+        </div>
+        {% else %}
         <h3><a href="{{ product.url | relative_url }}" translate="no">{{ product.title | escape }}</a></h3>
         <p>{{ product.description | escape }}</p>
         <a class="card-action" href="{{ product.url | relative_url }}" aria-label="{{ product.title | escape }}の詳細を見る">詳細を見る <span aria-hidden="true">→</span></a>
+        {% endif %}
       </article>
       {% endfor %}
     </div>
@@ -25,10 +45,10 @@ layout: default
   {% endif %}
 {% endfor %}
 <section class="catalog-section" id="author" aria-labelledby="author-heading">
-  <h2 id="author-heading">作者について</h2>
-  <p>{{ page.author.name | escape }}</p>
+  <h2 id="author-heading">{% if page.lang == 'en' %}About the author{% else %}作者について{% endif %}</h2>
+  <p>{% if page.lang == 'en' %}{{ site.data.author.name_en | escape }}{% else %}{{ site.data.author.name | escape }}{% endif %}</p>
   <div class="actions">
-    {% for link in page.author.links %}
+    {% for link in site.data.author.links %}
       <a class="button secondary" href="{{ link.url | escape }}" translate="no">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>
     {% endfor %}
   </div>

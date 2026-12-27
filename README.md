@@ -1,20 +1,22 @@
 # ruminar Software Library
 
-GitHub Pages向けのJekyllサイトです。製品紹介を日本語のMarkdownで管理し、ブラウザの翻訳機能を案内する英語のTranslation Guideを用意しています。
+GitHub Pages向けのJekyllサイトです。製品の詳細は日本語のMarkdownで管理し、英語トップでは同じ製品の英語概要と配布先を表示します。
 
 旧ポートフォリオは `archive/portfolio.html` に保存しています。`archive/` はJekyllの出力に含めません。
 
 ## 編集方法
 
-- トップページ：`index.md`
+- 日本語トップ：`index.md`
+- 英語トップ：`en/index.md`
 - 翻訳案内：`translation.md`
+- 作者情報：`_data/author.yml`
 - Windowsアプリ：`apps/*.md`
 - ブラウザ拡張：`extensions/*.md`
 - ComfyUI：`comfyui/*.md`
 - デザイン：`assets/css/site.css`
 - HTMLテンプレート：`_layouts/` と `_includes/`
 
-製品を追加する場合は既存の製品Markdownを複製し、title、description、category、order、permalink、repository、linksを変更してください。`category` は windows / extensions / comfyui のいずれかです。トップページの一覧は自動生成されます。スクリーンショットは `assets/images/` に保存し、本文から参照できます。
+製品を追加する場合は既存の製品Markdownを複製し、`title`、`description`、`description_en`、`category`、`order`、`permalink`、`repository`、`links` を変更してください。`category` は windows / extensions / comfyui のいずれかです。両トップの一覧は同じメタデータから自動生成されます。英語トップ用の製品名が必要なら `title_en` を、配布先の英語表記やURLが異なる場合は各リンクに `label_en` や `url_en` を指定できます。スクリーンショットは `assets/images/` に保存し、本文から参照できます。
 
 製品の機能や動作条件は各リポジトリの公開READMEと照合します。配布先を追加する際は、GitHub Releasesの配布ファイルや、ストア・レジストリの製品ページを確認してください。
 

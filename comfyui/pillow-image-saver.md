@@ -2,6 +2,7 @@
 layout: product
 title: Pillow Image Saver
 description: Pillowで画像テンソルから直接JPEGを保存する、軽量な出力専用ノード。
+description_en: Save ComfyUI image tensors directly as JPEGs with Pillow and control output names and folders.
 category: comfyui
 order: 11
 permalink: /comfyui/pillow-image-saver/

@@ -2,6 +2,7 @@
 layout: product
 title: Workflow Dispatcher
 description: 外部アプリの指示を受け取り、ComfyUIのワークフローでモデル・プロンプト・JPEGの保存先を切り替える。
+description_en: Apply queued requests from external apps to switch the model, prompt, and JPEG output path in an existing ComfyUI workflow.
 category: comfyui
 order: 14
 permalink: /comfyui/workflow-dispatcher/

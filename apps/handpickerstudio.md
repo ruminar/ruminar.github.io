@@ -2,12 +2,14 @@
 layout: product
 title: HandpickerStudio
 description: 複数のComfyUI環境で生成した画像を、モデルやフォルダごとに閲覧・評価・整理。
+description_en: Browse and organize images by checkpoint or folder, and manage checkpoint ratings across multiple ComfyUI installations.
 category: windows
 order: 1
 permalink: /apps/handpickerstudio/
 repository: https://github.com/ruminar/HandpickerStudio
 links:
 - label: ダウンロード
+  label_en: Download
   url: https://github.com/ruminar/HandpickerStudio/releases
 ---
 

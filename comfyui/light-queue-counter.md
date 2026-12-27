@@ -2,6 +2,7 @@
 layout: product
 title: Light Queue Counter
 description: ワークフロー実行時のComfyUIバックエンドのキュー数を軽量表示。
+description_en: Display running, pending, and total ComfyUI queue counts, including in a collapsed node title.
 category: comfyui
 order: 16
 permalink: /comfyui/light-queue-counter/

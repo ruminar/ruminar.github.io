@@ -2,12 +2,14 @@
 layout: product
 title: OpenGepa
 description: アプリ、ファイル、フォルダ、Webページをまとめて整理するWindows常駐ランチャー。
+description_en: Organize apps, files, folders, and web pages in a tree with this Windows system tray launcher.
 category: windows
 order: 2
 permalink: /apps/opengepa/
 repository: https://github.com/ruminar/OpenGepa
 links:
 - label: ダウンロード
+  label_en: Download
   url: https://github.com/ruminar/OpenGepa/releases
 ---
 

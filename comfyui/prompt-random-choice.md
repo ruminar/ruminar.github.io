@@ -2,6 +2,7 @@
 layout: product
 title: Prompt Random Choice
 description: 候補からプロンプトの一部をランダムに選び、画像生成に変化を加える。
+description_en: Randomly select prompt fragments from a list to vary image generation.
 category: comfyui
 order: 12
 permalink: /comfyui/prompt-random-choice/

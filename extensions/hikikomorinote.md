@@ -1,18 +1,23 @@
 ---
 layout: product
 title: ひきこもりnote
+title_en: HikikomoriNote
 description: noteのおすすめや不要な表示から距離を置き、読みたい記事や作者を自分で選ぶ。
+description_en: Customize note.com to focus on the authors and articles you choose, with optional filters for recommendations and paid posts.
 category: extensions
 order: 5
 permalink: /extensions/hikikomorinote/
 repository: https://github.com/ruminar/HikikomoriNote
 links:
 - label: Chrome ウェブストア
+  label_en: Chrome Web Store
   url: https://chromewebstore.google.com/detail/ebbjkiheapdilpkfadccmehlhkilffji?hl=ja
+  url_en: https://chromewebstore.google.com/detail/ebbjkiheapdilpkfadccmehlhkilffji?hl=en
 - label: Edge Add-ons
   url: https://microsoftedge.microsoft.com/addons/detail/denckoblmpdoapmambkdkofkfnindbhi
 - label: Firefox Add-ons
   url: https://addons.mozilla.org/ja/firefox/addon/%E3%81%B2%E3%81%8D%E3%81%93%E3%82%82%E3%82%8Anote/
+  url_en: https://addons.mozilla.org/en-US/firefox/addon/%E3%81%B2%E3%81%8D%E3%81%93%E3%82%82%E3%82%8Anote/
 ---
 
 **外には出る。行き先は自分で決める。**

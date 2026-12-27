@@ -2,12 +2,14 @@
 layout: product
 title: AIBlogGarden
 description: メモからブログ記事とイラストを用意し、noteへの投稿を支援するアプリ。
+description_en: Turn notes into illustrated blog drafts and transfer them to the note.com editor.
 category: windows
 order: 4
 permalink: /apps/aibloggarden/
 repository: https://github.com/ruminar/AIBlogGarden
 links:
 - label: ダウンロード
+  label_en: Download
   url: https://github.com/ruminar/AIBlogGarden/releases
 ---
 

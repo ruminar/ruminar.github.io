@@ -2,6 +2,7 @@
 layout: product
 title: Checkpoint Handpicker Suite
 description: Checkpointの自動切り替え、生成結果の評価、サムネイル設定、整理を支援。
+description_en: Cycle through checkpoints during generation, review their results, and manage ratings and thumbnails.
 category: comfyui
 order: 9
 permalink: /comfyui/handpickersuite/

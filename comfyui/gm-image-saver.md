@@ -2,6 +2,7 @@
 layout: product
 title: GM Image Saver
 description: GraphicsMagickで画像テンソルから直接JPEGを保存する出力専用ノード。
+description_en: Save ComfyUI image tensors directly as JPEGs with GraphicsMagick, without an intermediate PNG.
 category: comfyui
 order: 10
 permalink: /comfyui/gm-image-saver/

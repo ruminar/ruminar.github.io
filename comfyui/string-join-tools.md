@@ -2,6 +2,7 @@
 layout: product
 title: String Join Tools
 description: 任意入力やON/OFF切り替えに対応した文字列の結合・確認ノード集。
+description_en: Join and inspect strings with optional inputs and switches you can toggle during execution.
 category: comfyui
 order: 13
 permalink: /comfyui/string-join-tools/

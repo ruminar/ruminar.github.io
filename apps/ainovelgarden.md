@@ -2,12 +2,14 @@
 layout: product
 title: AINovelGarden
 description: 物語のアイデアを育て、人間とAIが協力して長編・連載小説を書き上げる制作環境。
+description_en: Plan and write long-form fiction with story notes, AI-assisted drafting, and Ollama-powered batch writing.
 category: windows
 order: 3
 permalink: /apps/ainovelgarden/
 repository: https://github.com/ruminar/AINovelGarden
 links:
 - label: ダウンロード
+  label_en: Download
   url: https://github.com/ruminar/AINovelGarden/releases
 ---
 

@@ -1,18 +1,23 @@
 ---
 layout: product
 title: おしゃべりnote
+title_en: OshaberiNote
 description: noteのホームをローカルLLMのチャットに置き換え、記事を読んでAIと対話する。
+description_en: Replace the note.com home page with an Ollama chat and discuss articles with a local language model.
 category: extensions
 order: 6
 permalink: /extensions/oshaberinote/
 repository: https://github.com/ruminar/OshaberiNote
 links:
 - label: Chrome ウェブストア
+  label_en: Chrome Web Store
   url: https://chromewebstore.google.com/detail/molhfnpngddlojbinpmifgjkfjhoipkb?hl=ja
+  url_en: https://chromewebstore.google.com/detail/molhfnpngddlojbinpmifgjkfjhoipkb?hl=en
 - label: Edge Add-ons
   url: https://microsoftedge.microsoft.com/addons/detail/hhmcaopiilnjlibombajefjbhlpdnomb
 - label: Firefox Add-ons
   url: https://addons.mozilla.org/ja/firefox/addon/%E3%81%8A%E3%81%97%E3%82%83%E3%81%B9%E3%82%8Anote/
+  url_en: https://addons.mozilla.org/en-US/firefox/addon/%E3%81%8A%E3%81%97%E3%82%83%E3%81%B9%E3%82%8Anote/
 ---
 
 ## 主な機能
