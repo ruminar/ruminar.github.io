@@ -15,7 +15,7 @@ layout: default
     <p class="lede">{{ page.description | escape }}</p>
     <div class="actions">
       {% for link in page.links %}
-        <a class="button {% if forloop.first %}primary{% else %}secondary{% endif %}" href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>
+        <a class="button {% if group_id == 'windows' and forloop.first %}primary{% else %}secondary{% endif %}" href="{{ link.url | escape }}">{{ link.label | escape }} <span aria-hidden="true">↗</span></a>
       {% endfor %}
       <a class="button secondary" href="{{ page.repository | escape }}">GitHub ↗</a>
     </div>
